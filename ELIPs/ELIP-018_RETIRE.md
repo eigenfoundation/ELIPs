@@ -2,7 +2,7 @@
 
 | Author(s) | Created | Status | References | Discussions |
 | :---- | :---- | :---- | :---- | :---- |
-| [Matt Curtis](mailto:matt.curtis@eigenlabs.org) | 2026-07-10 | `draft` | v1.14.1 PR (TODO: public link); [PR #1758](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758) (previous draft) | [Forum Discussion](https://forum.eigenlayer.xyz/t/draft-elip-018-retire-retirement-enabling-terminal-irreversible-restaking-exit/14844) |
+| [Matt Curtis](mailto:matt.curtis@eigenlabs.org) | 2026-07-10 | `draft` | [PR #1758](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758) (v1.14.1) | [Forum Discussion](https://forum.eigenlayer.xyz/t/draft-elip-018-retire-retirement-enabling-terminal-irreversible-restaking-exit/14844) |
 
 ---
 
@@ -478,16 +478,15 @@ The retirement flow does not depend on beacon chain proofs, so it remains availa
 * **Status:** Complete; governance review pending.
 * **Dependencies:** Phase 1
 * **Reviews:**
-  * Certora (17–21 August 2026): security assessment of the previous draft ([PR #1758](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758)).
-  * hash, now part of Aware Research (24–28 August 2026): independent review of the previous draft.
-  * Aware Research (5–8 December 2026): review of the current design.
+  * Certora (17–21 August 2026): security assessment of the previous draft (v1.14.0) ([report](https://github.com/Layr-Labs/eigenlayer-contracts/blob/5b6ac23c98a2427cf2c2df4023ba1b892d77cfbb/audits/EigenPod%20Retirement%20%28v1.14.0%29%20-%20Certora%20-%20Aug%202026.pdf)).
+  * hash, now part of Aware Research (24–28 August 2026): independent review of the previous draft ([report](https://github.com/Layr-Labs/eigenlayer-contracts/blob/5b6ac23c98a2427cf2c2df4023ba1b892d77cfbb/audits/Disable%20Pod%20%28v1.14.0%29%20-%20hash%20-%20Aug%202026.pdf)).
+  * Aware Research (5–8 December 2026): review of the current design ([report](https://github.com/Layr-Labs/eigenlayer-contracts/blob/5b6ac23c98a2427cf2c2df4023ba1b892d77cfbb/audits/Disable%20Pod%20v2%20%28v1.14.1%29%20-%20Aware%20Research%20-%20Dec%202026.pdf)).
 * **Scope:** The retirement, queue-clearing and per-strategy pause changes, and the `EmissionsController` [`Burn` distribution type](#additional-change-emissions-burn-distribution-type), which was in scope for all three reviews.
 * **Outcome:** All findings have been fixed, acknowledged or documented. Behavior relevant to Pod Owners, operators, AVSs and integrators is described in [Security Considerations](#security-considerations) and [Limitation: Legacy Queued Withdrawals](#limitation-legacy-queued-withdrawals).
-* The final audit reports will be linked here on publication.
 
 ### Phase 3 — Deployment
 
-* **Status:** Pending
+* **Status:** Queued in the timelock ([transaction](https://etherscan.io/tx/0x500c377f10ba5efec6b1ab82ebaf5e61473fe3ae364a9405a16f4b5cad8d40cb)).
 * **Dependencies:** Phase 2, Protocol Council approval
 * **Scope:** Upgrade of `AllocationManager` (and `AllocationManagerView`), `DelegationManager`, `EigenPodManager`, `EigenPod` and `EmissionsController`, shipping as the v1.14.1 core upgrade from v1.13.1. The same timelock transaction pauses allocations and slashing for the beacon chain ETH strategy, immediately after the `AllocationManager` upgrade. The release also carries the `EmissionsController` [`Burn` distribution type](#additional-change-emissions-burn-distribution-type) described above, and a `DelegationManager` queued-slash accounting fix, which is covered separately.
 
@@ -495,7 +494,7 @@ The retirement flow does not depend on beacon chain proofs, so it remains availa
 
 # Changes From the Previous Draft
 
-The previous draft of this ELIP targeted an internal v1.14.0 release ([PR #1758](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758)) that was reviewed and audited but never deployed. This section summarizes what changed, for readers who followed that draft. The rest of this document describes only the current design.
+The previous draft of this ELIP targeted an internal v1.14.0 release that was reviewed and audited but never deployed. [PR #1758](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758) now carries the v1.14.1 implementation on top of it. This section summarizes what changed, for readers who followed that draft. The rest of this document describes only the current design.
 
 ## Why the Design Changed
 
@@ -527,7 +526,6 @@ All of these checks existed for one reason: to stop a pod owner from walking awa
 * [EIP-7002: Execution layer triggerable withdrawals](https://eips.ethereum.org/EIPS/eip-7002)
 * [EIP-7732: Enshrined Proposer-Builder Separation](https://eips.ethereum.org/EIPS/eip-7732)
 * [EIP-170: Contract code size limit](https://eips.ethereum.org/EIPS/eip-170)
-* [EigenLayer Contracts PR #1758 — previous draft (v1.14.0): permanent EigenPod retirement](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758)
-* v1.14.1: retirement with per-strategy pause (TODO: public PR link)
+* [EigenLayer Contracts PR #1758: EigenPod disable, per-strategy pause and emissions burn (v1.14.1)](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1758)
 * [ELIP-023: Native Restaking After Glamsterdam](./ELIP-023_Native-Restaking-After-Glamsterdam.md)
 * [Forum discussion: [DRAFT] ELIP-018: RETIRE](https://forum.eigenlayer.xyz/t/draft-elip-018-retire-retirement-enabling-terminal-irreversible-restaking-exit/14844)
