@@ -2,7 +2,7 @@
 
 | Author(s) | Created | Status | References | Discussions |
 | :---- | :---- | :---- | :---- | :---- |
-| [Matt Curtis](mailto:matt.curtis@eigenlabs.org) | 2026-12-11 | `draft` | [ELIP-018](./ELIP-018_RETIRE.md), [ELIP-009](./ELIP-009.md), Implementation PR (TODO: public link) | [Forum Discussion](https://forum.eigenlayer.xyz/t/draft-elip-023-native-restaking-after-glamsterdam/20587) |
+| [Matt Curtis](mailto:matt.curtis@eigenlabs.org) | 2026-12-11 | `draft` | [ELIP-018](./ELIP-018_RETIRE.md), [ELIP-009](./ELIP-009.md), [PR #1767](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1767) (v1.15.0) | [Forum Discussion](https://forum.eigenlayer.xyz/t/draft-elip-023-native-restaking-after-glamsterdam/20587) |
 
 ---
 
@@ -290,8 +290,8 @@ The following are open for integrator and community feedback:
 
 ## Phase 1 — Implementation & Testing
 
-* **Status:** Prototype in review.
-* **Scope:** `EigenPod` changes to `startCheckpoint`, `verifyCheckpointProofs` and `withdrawRestakedBeaconChainETH`; integration tests for the proofless flow; updates to existing tests that complete checkpoints with proofs.
+* **Status:** In review ([PR #1767](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1767), v1.15.0).
+* **Scope:** `EigenPod` changes to `startCheckpoint`, `verifyCheckpointProofs` and `withdrawRestakedBeaconChainETH`; integration tests for the proofless flow; removal or update of existing tests that complete checkpoints with proofs.
 
 ## Phase 2 — Integrator Feedback
 
@@ -316,5 +316,5 @@ The following are open for integrator and community feedback:
 * [EIP-7732: Enshrined Proposer-Builder Separation](https://eips.ethereum.org/EIPS/eip-7732)
 * [EIP-7495: SSZ ProgressiveContainer](https://eips.ethereum.org/EIPS/eip-7495)
 * [EIP-7916: SSZ ProgressiveList](https://eips.ethereum.org/EIPS/eip-7916)
-* Implementation PR (TODO: public link)
+* [EigenLayer Contracts PR #1767: proofless EigenPod checkpoints and balance-based withdrawals (v1.15.0)](https://github.com/Layr-Labs/eigenlayer-contracts/pull/1767)
 * [Forum discussion: [DRAFT] ELIP-023: Native Restaking After Glamsterdam](https://forum.eigenlayer.xyz/t/draft-elip-023-native-restaking-after-glamsterdam/20587)
